@@ -1,0 +1,26 @@
+agent_id: "pg-agent-loadtest"
+interval: "10s"
+long_running_threshold: "5s"
+high_activity_threshold: 30
+top_n: 5
+output_path: "./test/output/snapshot-loadtest.json"
+connection_usage_warn_pct: 80
+connection_usage_critical_pct: 95
+idle_in_transaction_warn: 3
+idle_in_transaction_critical: 10
+active_ratio_warn: 0.7
+active_ratio_consecutive: 2
+top_query_mean_baseline_ms: 80
+top_query_mean_warn_multiplier: 2
+top_query_mean_critical_multiplier: 4
+
+database:
+  host: "127.0.0.1"
+  port: 55432
+  user: "readonly"
+  password: "readonly"
+  dbname: "postgres"
+  sslmode: "disable"
+  max_conns: 4
+  min_conns: 1
+  query_timeout: "2s"

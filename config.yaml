@@ -1,0 +1,26 @@
+agent_id: "pg-agent-001"
+interval: "15s"
+long_running_threshold: "30s"
+high_activity_threshold: 20
+top_n: 5
+output_path: "./snapshot.json"
+connection_usage_warn_pct: 80
+connection_usage_critical_pct: 95
+idle_in_transaction_warn: 3
+idle_in_transaction_critical: 10
+active_ratio_warn: 0.7
+active_ratio_consecutive: 3
+top_query_mean_baseline_ms: 200
+top_query_mean_warn_multiplier: 2
+top_query_mean_critical_multiplier: 4
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "readonly"
+  password: "change-me"
+  dbname: "postgres"
+  sslmode: "prefer"
+  max_conns: 4
+  min_conns: 1
+  query_timeout: "1s"
